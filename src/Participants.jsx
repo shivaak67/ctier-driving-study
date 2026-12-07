@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const registrationUrl =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfJbYrSZwFeICOqD8qS6jszm5v9oPCWeVnhXW5mbEOisKvWkg/viewform?usp=header";
+  "/book";
 
 export function Participants() {
   return (
@@ -21,8 +21,7 @@ export function Participants() {
           <div className="form-card registration-intro">
             <h2>Register for a driving session</h2>
             <p>
-              Complete our short registration form with your contact details and
-              preferred experiment date and time.
+              Choose an available appointment and enter your details on the same form.
             </p>
             <p>
               <strong>Estimated experiment duration: 70–80 minutes.</strong>
@@ -36,10 +35,6 @@ export function Participants() {
             >
               Register for the study
             </motion.a>
-            <p className="muted">
-              Opens Google Forms. The research team will email you to confirm
-              your session.
-            </p>
             <p className="fine-print">
               Your registration is shared privately with the study team.
               Registration does not replace the study consent process.

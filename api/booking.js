@@ -10,18 +10,21 @@ export default async function booking(request, response) {
     return response.status(404).send("Appointment not found.");
   }
   const options = { method: request.method, redirect: "error" };
-  if (request.method === "POST" && slot) {
+  if (request.method === "POST") {
     if (request.headers.origin !== studyOrigin) {
       return response.status(403).send("Please reopen the study booking page.");
     }
     if (request.headers["content-type"]?.split(";")[0] !== "application/x-www-form-urlencoded") {
       return response.status(415).send("Please use the booking form.");
     }
-    const email = typeof request.body === "string"
-      ? new URLSearchParams(request.body).get("email")
-      : request.body?.email;
+    const body = typeof request.body === "string"
+      ? Object.fromEntries(new URLSearchParams(request.body))
+      : request.body || {};
     options.headers = { Origin: bookingOrigin };
-    options.body = new URLSearchParams({ email: typeof email === "string" ? email : "" });
+    options.body = new URLSearchParams();
+    for (const key of ["slot","name","email","phone","age","gender","experience","occupation","notes"]) {
+      if (typeof body[key] === "string") options.body.set(key,body[key]);
+    }
   } else if (request.method !== "GET") {
     return response.status(405).end();
   }
