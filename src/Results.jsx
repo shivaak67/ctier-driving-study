@@ -34,6 +34,8 @@ export function Results() {
             <Reveal as="article" className="investigator-card">
               <p className="eyebrow">Graduate Research Assistant</p>
               <h3>Md Tawkir Ahmed</h3>
+              <p>Affiliation: University of Memphis</p>
+              <p>Department of Civil, Construction, and Environmental Engineering</p>
               <a href="mailto:mahmed8@memphis.edu">mahmed8@memphis.edu</a>
             </Reveal>
           </div>
