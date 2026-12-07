@@ -25,7 +25,7 @@ export function Participants() {
               preferred experiment date and time.
             </p>
             <p>
-              <strong>Estimated experiment duration: 50–60 minutes.</strong>
+              <strong>Estimated experiment duration: 70–80 minutes.</strong>
             </p>
             <motion.a
               className="button primary"
