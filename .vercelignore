@@ -7,6 +7,8 @@
 !package.json
 !package-lock.json
 !vercel.json
+!api
+!api/booking.js
 !assets
 !assets/g923.png
 !assets/roadway.png

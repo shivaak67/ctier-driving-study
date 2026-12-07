@@ -1,0 +1,37 @@
+const studyOrigin = "https://ctier-driving-study.vercel.app";
+const bookingOrigin = "https://memphis-driving-study-december-2026.fabled-camel-7881.chatgpt.site";
+
+export default async function booking(request, response) {
+  response.setHeader("Cache-Control", "private, no-store");
+  response.setHeader("Referrer-Policy", "same-origin");
+  response.setHeader("X-Robots-Tag", "noindex");
+  const slot = request.query.slot;
+  if (slot !== undefined && (typeof slot !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{4}$/.test(slot))) {
+    return response.status(404).send("Appointment not found.");
+  }
+  const options = { method: request.method, redirect: "error" };
+  if (request.method === "POST" && slot) {
+    if (request.headers.origin !== studyOrigin) {
+      return response.status(403).send("Please reopen the study booking page.");
+    }
+    if (request.headers["content-type"]?.split(";")[0] !== "application/x-www-form-urlencoded") {
+      return response.status(415).send("Please use the booking form.");
+    }
+    const email = typeof request.body === "string"
+      ? new URLSearchParams(request.body).get("email")
+      : request.body?.email;
+    options.headers = { Origin: bookingOrigin };
+    options.body = new URLSearchParams({ email: typeof email === "string" ? email : "" });
+  } else if (request.method !== "GET") {
+    return response.status(405).end();
+  }
+  try {
+    const upstream = await fetch(bookingOrigin + (slot ? "/slot/" + slot : "/"), options);
+    const html = (await upstream.text())
+      .replaceAll('href="/slot/', 'href="/book/')
+      .replaceAll('href="/"', 'href="/book"');
+    return response.status(upstream.status).setHeader("Content-Type", "text/html; charset=utf-8").send(html);
+  } catch {
+    return response.status(503).send("The booking page is temporarily unavailable. Please check availability before trying again.");
+  }
+}
