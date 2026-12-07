@@ -13,8 +13,8 @@ export function Partners({ compact = false }) {
       </h2>
       <div className="partners-summary">
         <div className="partner-collaboration">
-          <h3>In collaboration with Purdue University</h3>
-          <p className="collaborator-name">Ziran Wang</p>
+          <h3>Affiliation: Purdue University</h3>
+          <p className="collaborator-name">Dr. Ziran Wang</p>
           <a
             href="https://www.purdue.edu/"
             target="_blank"

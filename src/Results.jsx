@@ -15,14 +15,14 @@ export function Results() {
         </h1>
         <p className={"lead narrow"}>
           {
-            "\n            Meet the study team and explore our research collaborations.\n          "
+            "\n            Meet the study team and see their affiliations.\n          "
           }
         </p>
         <section
           className="investigator-section"
           aria-labelledby="investigator-title"
         >
-          <h2 id="investigator-title">Study investigators</h2>
+          <h2 id="investigator-title">Study team</h2>
           <div className="investigator-grid">
             <Reveal as="article" className="investigator-card">
               <p className="eyebrow">Principal Investigator</p>
@@ -30,7 +30,7 @@ export function Results() {
               <a href="mailto:smishra3@memphis.edu">smishra3@memphis.edu</a>
             </Reveal>
             <Reveal as="article" className="investigator-card">
-              <p className="eyebrow">Investigator</p>
+              <p className="eyebrow">Graduate Research Assistant</p>
               <h3>Md Tawkir Ahmed</h3>
               <a href="mailto:mahmed8@memphis.edu">mahmed8@memphis.edu</a>
             </Reveal>

@@ -84,7 +84,7 @@ export function Overview() {
         className="container overview-contacts"
         aria-labelledby="overview-contacts-title"
       >
-        <h2 id="overview-contacts-title">Study contacts &amp; collaboration</h2>
+        <h2 id="overview-contacts-title">Study contacts &amp; affiliations</h2>
         <div className="investigator-grid">
           <article className="investigator-card">
             <p className="eyebrow">Principal Investigator</p>
@@ -92,7 +92,7 @@ export function Overview() {
             <a href="mailto:smishra3@memphis.edu">smishra3@memphis.edu</a>
           </article>
           <article className="investigator-card">
-            <p className="eyebrow">Investigator</p>
+            <p className="eyebrow">Graduate Research Assistant</p>
             <h3>Md Tawkir Ahmed</h3>
             <a href="mailto:mahmed8@memphis.edu">mahmed8@memphis.edu</a>
           </article>
