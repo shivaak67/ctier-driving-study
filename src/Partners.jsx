@@ -14,7 +14,9 @@ export function Partners({ compact = false }) {
       <div className="partners-summary">
         <div className="partner-collaboration">
           <h3>Affiliation: Purdue University</h3>
-          <p className="collaborator-name">Dr. Ziran Wang</p>
+          <p className="collaborator-name"><a href="https://ziranw.github.io/">Dr. Ziran Wang</a></p>
+          <p>Assistant Professor, Lyles School of Civil and Construction Engineering</p>
+          <p>Courtesy appointment, Elmore Family School of Electrical and Computer Engineering</p>
           <a
             href="https://www.purdue.edu/"
             target="_blank"
