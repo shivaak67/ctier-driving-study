@@ -89,6 +89,8 @@ export function Overview() {
           <article className="investigator-card">
             <p className="eyebrow">Principal Investigator</p>
             <h3>Dr. Sabyasachee Mishra</h3>
+            <p>Affiliation: University of Memphis</p>
+            <p>Kanuri Professor, Civil Engineering<br />Director, Center for Transportation Innovations in Education and Research (C-TIER)</p>
             <a href="mailto:smishra3@memphis.edu">smishra3@memphis.edu</a>
           </article>
           <article className="investigator-card">
