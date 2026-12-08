@@ -38,7 +38,16 @@ export default async function booking(request, response) {
     if (!slot && typeof request.query.manage === "string" && /^[a-f0-9]{64}$/.test(request.query.manage)) {
       target.searchParams.set("manage", request.query.manage);
     }
+    if (slot && request.method === "GET" && request.query.calendar === "1") {
+      target.searchParams.set("calendar", "1");
+    }
     const upstream = await fetch(target, options);
+    const contentType = upstream.headers.get("content-type") || "";
+    if (contentType.startsWith("text/calendar")) {
+      response.setHeader("Content-Type", contentType);
+      response.setHeader("Content-Disposition", 'attachment; filename="ctier-driving-study.ics"');
+      return response.status(upstream.status).send(await upstream.text());
+    }
     const html = (await upstream.text())
       .replaceAll('href="/slot/', 'href="/book/')
       .replaceAll('href="/"', 'href="/book"');
