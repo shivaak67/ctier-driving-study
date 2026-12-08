@@ -3,7 +3,7 @@ const bookingOrigin = "https://memphis-driving-study-december-2026.fabled-camel-
 
 export default async function booking(request, response) {
   response.setHeader("Cache-Control", "private, no-store");
-  response.setHeader("Referrer-Policy", "no-referrer");
+  response.setHeader("Referrer-Policy", "same-origin");
   response.setHeader("X-Robots-Tag", "noindex");
   const slot = request.query.slot;
   if (slot !== undefined && (typeof slot !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{4}$/.test(slot))) {
@@ -11,8 +11,13 @@ export default async function booking(request, response) {
   }
   const options = { method: request.method, redirect: "error" };
   if (request.method === "POST") {
-    if (request.headers.origin !== studyOrigin) {
-      return response.status(403).send("Please reopen the study booking page.");
+    const origin = request.headers.origin;
+    const sameOriginNavigation = (!origin || origin === "null") &&
+      request.headers["sec-fetch-site"] === "same-origin";
+    if (origin !== studyOrigin && !sameOriginNavigation) {
+      return response.status(403).setHeader("Content-Type", "text/html; charset=utf-8").send(
+        '<p>We could not verify this booking submission. <a href="/book">Reopen the booking page</a> and try again.</p>'
+      );
     }
     if (request.headers["content-type"]?.split(";")[0] !== "application/x-www-form-urlencoded") {
       return response.status(415).send("Please use the booking form.");
