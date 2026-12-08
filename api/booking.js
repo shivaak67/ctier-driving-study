@@ -3,7 +3,7 @@ const bookingOrigin = "https://memphis-driving-study-december-2026.fabled-camel-
 
 export default async function booking(request, response) {
   response.setHeader("Cache-Control", "private, no-store");
-  response.setHeader("Referrer-Policy", "same-origin");
+  response.setHeader("Referrer-Policy", "no-referrer");
   response.setHeader("X-Robots-Tag", "noindex");
   const slot = request.query.slot;
   if (slot !== undefined && (typeof slot !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{4}$/.test(slot))) {
@@ -22,14 +22,18 @@ export default async function booking(request, response) {
       : request.body || {};
     options.headers = { Origin: bookingOrigin };
     options.body = new URLSearchParams();
-    for (const key of ["slot","name","email","phone","age","gender","experience","occupation","notes","driverType"]) {
+    for (const key of ["slot","name","email","phone","age","gender","experience","occupation","notes","driverType","manage"]) {
       if (typeof body[key] === "string") options.body.set(key,body[key]);
     }
   } else if (request.method !== "GET") {
     return response.status(405).end();
   }
   try {
-    const upstream = await fetch(bookingOrigin + (slot ? "/slot/" + slot : "/"), options);
+    const target = new URL(slot ? "/slot/" + slot : "/", bookingOrigin);
+    if (!slot && typeof request.query.manage === "string" && /^[a-f0-9]{64}$/.test(request.query.manage)) {
+      target.searchParams.set("manage", request.query.manage);
+    }
+    const upstream = await fetch(target, options);
     const html = (await upstream.text())
       .replaceAll('href="/slot/', 'href="/book/')
       .replaceAll('href="/"', 'href="/book"');
