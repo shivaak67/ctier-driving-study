@@ -27,7 +27,7 @@ export default async function booking(request, response) {
       : request.body || {};
     options.headers = { Origin: bookingOrigin };
     options.body = new URLSearchParams();
-    for (const key of ["slot","name","email","phone","age","gender","experience","occupation","notes","driverType","manage"]) {
+    for (const key of ["slot","name","email","phone","age","gender","experience","occupation","notes","driverType","manage","expectedSlot"]) {
       if (typeof body[key] === "string") options.body.set(key,body[key]);
     }
   } else if (request.method !== "GET") {
