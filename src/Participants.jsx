@@ -24,7 +24,12 @@ export function Participants() {
               Choose an available appointment and enter your details on the same form.
             </p>
             <p>
-              <strong>Estimated experiment duration: 70–80 minutes.</strong>
+              <strong>Please allow 2 hours for your visit.</strong>
+            </p>
+            <p>
+              The simulation takes about 90 minutes, including 75 minutes of
+              driving. The remaining 15 minutes cover countdowns, traffic
+              loading, and transitions between runs.
             </p>
             <motion.a
               className="button primary"
